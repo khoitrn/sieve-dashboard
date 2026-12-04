@@ -15,11 +15,13 @@ authoring surface, not a feature of the npm package.
 
 ## The navigation bar at the top of every page
 
-However you land on the site, the same bar sits across the top of the screen the whole time — four labeled links on the right side (**Dashboard**, **Library**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
+However you land on the site, the same bar sits across the top of the screen the whole time — six labeled links on the right side (**Dashboard**, **System**, **Library**, **Docs**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
 
 | Tab (top of screen) | Sign in required? | What it does |
 | --- | --- | --- |
 | **Dashboard** | No | The original view: point it at any public `owner/repo` (type it into the box that appears next to the nav bar, or paste a `github.com/...` link) and see whether that project is set up with Sieve — its skill list, its recent activity, at a glance. |
+| **System** | No | The Sieve multi-agent system, read live from the `khoitrn/sieve` repo: every role with its model, tools and the skills it uses (click to read its full instructions), the whole skill library with each skill's instructions, the four run profiles, the knowledge loop and the herdr diagrams. Set `NEXT_PUBLIC_SIEVE_SOURCE=owner/repo` to point it at a fork. |
+| **Docs** | No | Sieve's README, roadmap and security model as web pages with a section menu, so nobody has to read them on GitHub. |
 | **Library** | Optional | Your actual skill pool: the shared catalog, plus anything you've connected under Sources, plus anything you've written under Custom — all in one list, live. Signed out, you still see the shared catalog, just not your own additions. |
 | **Sources** | Yes | Where you connect one of *your own* repos (just type `owner/repo`) so its skills show up in your Library. This is the "hook up your own skills" step. |
 | **Custom** | Yes | Where you write a skill by hand, right in the browser — a name, a description, and the instructions — with no repo needed at all. This is the "author a skill from scratch" step. |

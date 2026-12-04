@@ -9,7 +9,7 @@ export function AppHeader({
   current,
   children,
 }: {
-  active: "dashboard" | "library" | "sources" | "custom";
+  active: "dashboard" | "system" | "library" | "docs" | "sources" | "custom";
   current?: string;
   children?: React.ReactNode;
 }) {
@@ -31,7 +31,7 @@ export function AppHeader({
           </svg>
           SIEVE
         </h1>
-        <span className="brand-tag">Project visibility</span>
+        <span className="brand-tag">Multi-agent system &amp; skills</span>
       </div>
 
       <div className="topbar-right">
@@ -39,8 +39,14 @@ export function AppHeader({
           <Link href={`/${repoQuery}`} className={`nav-link${active === "dashboard" ? " active" : ""}`}>
             Dashboard
           </Link>
+          <Link href="/system" className={`nav-link${active === "system" ? " active" : ""}`}>
+            System
+          </Link>
           <Link href="/library" className={`nav-link${active === "library" ? " active" : ""}`}>
             Library
+          </Link>
+          <Link href="/docs" className={`nav-link${active === "docs" ? " active" : ""}`}>
+            Docs
           </Link>
           <Link href="/sources" className={`nav-link${active === "sources" ? " active" : ""}`}>
             Sources
