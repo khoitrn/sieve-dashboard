@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { IntroPage } from "@/components/IntroPage";
 
 export const metadata: Metadata = {
-  title: "Sieve: a supervised multi-agent system with a skill library",
+  title: "Sieve: a multi-agent system that codes like a team you hired",
   description:
-    "Talk the idea through, approve the plan, and let agents do the work with evidence. A multi-agent system for Claude Code and a skill library any agent can use.",
+    "A multi-agent system and toolkit. An inception layer turns your idea into a signed plan; agents work like employees and prove it with evidence. Bring your own agent.",
 };
 
 export default function Home() {
