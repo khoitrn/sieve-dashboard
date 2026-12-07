@@ -13,9 +13,13 @@ A website for looking at [Sieve](https://github.com/khoitrn/sieve) skills withou
 Separate repo from `sievekit` on purpose: this is a hosted viewer and
 authoring surface, not a feature of the npm package.
 
-## The navigation bar at the top of every page
+## Two parts: the intro page and the app
 
-However you land on the site, the same bar sits across the top of the screen the whole time — six labeled links on the right side (**Dashboard**, **System**, **Library**, **Docs**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
+`/` is a public introduction to Sieve: how a run works, the eight roles and the skill library, read live from the Sieve repo. The app itself lives under `/app` (`/app/library`, `/app/sources` and so on); old links like `/library` redirect there. On the maintainer's own deployment, `/app` sits behind Cloudflare Access so only the owner can open it; on your copy, put your own Access policy in front of `/app*` if you want the same.
+
+## The navigation bar at the top of every app page
+
+Inside `/app`, the same bar sits across the top of the screen the whole time — six labeled links on the right side (**Dashboard**, **System**, **Library**, **Docs**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
 
 | Tab (top of screen) | Sign in required? | What it does |
 | --- | --- | --- |
