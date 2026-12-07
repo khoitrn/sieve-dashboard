@@ -1,0 +1,269 @@
+/* Public intro page at /. Same tokens as the app (globals.css), light and dark. */
+.intro {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.intro a {
+  color: var(--accent-ink);
+}
+.intro code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.88em;
+}
+.intro-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.intro-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 14px;
+}
+.intro-nav a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  padding: 10px 0;
+}
+.intro-nav a:hover,
+.intro-nav a:focus-visible {
+  color: var(--ink);
+}
+.intro-nav .intro-app-link {
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  background: var(--surface-raised);
+}
+.intro-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+}
+.intro-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 64px 0 48px;
+  align-items: flex-start;
+}
+.intro-hero-text {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+.intro-hero h1 {
+  margin: 0 0 20px;
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  max-width: 560px;
+}
+.intro-hero p {
+  margin: 0 0 16px;
+  color: var(--ink-dim);
+  max-width: 540px;
+}
+.intro-terminal {
+  flex: 1 1 420px;
+  min-width: 0;
+  margin: 0;
+  background: #1d1e15;
+  color: #edebdf;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  box-shadow: var(--shadow);
+}
+.intro-terminal .t-dim {
+  color: #a2a497;
+}
+.intro-terminal .t-accent {
+  color: #e3a24f;
+}
+.intro-section {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+}
+.intro-section h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.intro-lede {
+  margin: 0 0 20px;
+  color: var(--ink-dim);
+  max-width: 640px;
+}
+.intro-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intro-flow li {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.intro-flow li span {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.intro-flow li.is-person {
+  background: var(--surface-raised);
+  border-color: var(--accent);
+  border-left-width: 4px;
+}
+.intro-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+.intro-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.intro-table th,
+.intro-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+}
+.intro-table thead th {
+  color: var(--ink-faint-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.intro-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.intro-table tbody th {
+  font-weight: 600;
+}
+.intro-table td.mono {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 12px;
+}
+.intro-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.intro-pillar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.intro-pillar ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-dim);
+}
+.intro-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.intro-split > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.intro-list {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--ink-dim);
+}
+.intro-code {
+  margin: 0 0 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+.intro-app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+.intro-app p {
+  margin: 0;
+  color: var(--ink-dim);
+}
+.intro .intro-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  font-weight: 500;
+}
+.intro-foot {
+  border-top: 1px solid var(--line);
+  padding: 20px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--ink-faint-text);
+}
+.intro-foot a {
+  color: var(--ink-faint-text);
+}
+@media (max-width: 480px) {
+  .intro-top,
+  .intro-main,
+  .intro-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .intro-hero {
+    padding-top: 40px;
+  }
+  .intro-hero h1 {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro * {
+    scroll-behavior: auto;
+  }
+}

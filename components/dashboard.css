@@ -25,6 +25,13 @@
   align-items: baseline;
   gap: 12px;
 }
+.brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
 .brand-mark {
   margin: 0;
   display: flex;

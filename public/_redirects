@@ -1,0 +1,6 @@
+# The app moved under /app (the public intro page is now at /). Old links keep working.
+/system   /app/system   301
+/library  /app/library  301
+/docs     /app/docs     301
+/sources  /app/sources  301
+/custom   /app/custom   301

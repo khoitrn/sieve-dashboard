@@ -19,6 +19,7 @@ export function AppHeader({
     <header className="topbar">
       <div className="brand">
         <h1 className="brand-mark">
+          <Link href="/" className="brand-home" aria-label="Sieve home">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="var(--accent)" />
             <path
@@ -30,28 +31,29 @@ export function AppHeader({
             />
           </svg>
           SIEVE
+          </Link>
         </h1>
         <span className="brand-tag">Multi-agent system &amp; skills</span>
       </div>
 
       <div className="topbar-right">
         <nav className="main-nav" aria-label="Sections">
-          <Link href={`/${repoQuery}`} className={`nav-link${active === "dashboard" ? " active" : ""}`}>
+          <Link href={`/app${repoQuery}`} className={`nav-link${active === "dashboard" ? " active" : ""}`}>
             Dashboard
           </Link>
-          <Link href="/system" className={`nav-link${active === "system" ? " active" : ""}`}>
+          <Link href="/app/system" className={`nav-link${active === "system" ? " active" : ""}`}>
             System
           </Link>
-          <Link href="/library" className={`nav-link${active === "library" ? " active" : ""}`}>
+          <Link href="/app/library" className={`nav-link${active === "library" ? " active" : ""}`}>
             Library
           </Link>
-          <Link href="/docs" className={`nav-link${active === "docs" ? " active" : ""}`}>
+          <Link href="/app/docs" className={`nav-link${active === "docs" ? " active" : ""}`}>
             Docs
           </Link>
-          <Link href="/sources" className={`nav-link${active === "sources" ? " active" : ""}`}>
+          <Link href="/app/sources" className={`nav-link${active === "sources" ? " active" : ""}`}>
             Sources
           </Link>
-          <Link href="/custom" className={`nav-link${active === "custom" ? " active" : ""}`}>
+          <Link href="/app/custom" className={`nav-link${active === "custom" ? " active" : ""}`}>
             Custom
           </Link>
         </nav>
