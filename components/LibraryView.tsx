@@ -8,6 +8,8 @@ import { timeAgo } from "@/lib/format";
 import { stripFrontmatter } from "@/lib/sieve-repo";
 import { listBundles, listSkills } from "@/lib/sieve-registry";
 import { OTHER_PILLAR_ID, PILLARS, pillarRank } from "@/lib/pillars";
+import { rolesBySkill, staleness, STALE_AFTER_DAYS } from "@/lib/skill-meta";
+import { getSystemManifest, SIEVE_OWNER, SIEVE_REPO } from "@/lib/sieve-system";
 import type { RegistryBundle, RegistrySkill, SkillTier } from "@/lib/types";
 
 const TIERS: SkillTier[] = ["catalog", "guardrail"];
@@ -32,6 +34,8 @@ export function LibraryView() {
   const [bundles, setBundles] = useState<RegistryBundle[]>([]);
   const [expandedBundle, setExpandedBundle] = useState<string | null>(null);
   const [, forceTick] = useState(0);
+  // Which Sieve run roles load each skill, read live from sieve.system.json.
+  const [roleMap, setRoleMap] = useState<Map<string, string[]>>(new Map());
 
   function applyResult(result: RegistrySkill[]) {
     setSkills(result);
@@ -58,6 +62,16 @@ export function LibraryView() {
   useEffect(() => {
     const t = setInterval(() => forceTick((n) => n + 1), 15_000);
     return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    getSystemManifest().then((m) => {
+      if (!cancelled && m) setRoleMap(rolesBySkill(m.roles));
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -245,6 +259,9 @@ export function LibraryView() {
                       const rowKey = `${skill.source_id}:${skill.name}`;
                       const isOpen = expanded === rowKey;
                       const detailId = `lib-detail-${rowKey}`;
+                      const isSieve = skill.source_id === `github:${SIEVE_OWNER}/${SIEVE_REPO}`;
+                      const roles = isSieve ? roleMap.get(skill.name) ?? [] : [];
+                      const age = staleness(skill.last_reviewed);
                       return (
                         <li key={rowKey} className={`skill-row cat-${skill.category}`}>
                           <button
@@ -264,6 +281,21 @@ export function LibraryView() {
                                   </span>
                                   {skill.category}
                                   <span className="skill-source-note">from {sourceLabel(skill.source_id)}</span>
+                                </span>
+                                <span className="skill-meta skill-meta-detail">
+                                  {skill.version && <span className="mono">v{skill.version}</span>}
+                                  {skill.last_reviewed && <span>reviewed {skill.last_reviewed}</span>}
+                                  {age.stale && (
+                                    <span className="stale-chip" title={`Not reviewed in ${age.days} days (window: ${STALE_AFTER_DAYS})`}>
+                                      stale
+                                    </span>
+                                  )}
+                                  {roles.map((r) => (
+                                    <span key={r} className="role-chip">
+                                      {r}
+                                    </span>
+                                  ))}
+                                  {isSieve && roles.length === 0 && <span className="dim">no run role (interactive use)</span>}
                                 </span>
                               </div>
                               <svg

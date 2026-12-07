@@ -1,4 +1,4 @@
-// Canonical pillar taxonomy — mirrors sieve/AGENTS.md's "## Pillars" section
+// Canonical pillar taxonomy. Mirrors sieve/AGENTS.md's "## Pillars" section
 // verbatim. Single source of truth for the dashboard: LibraryView and
 // SkillUsagePanel both import from here instead of keeping their own copies
 // of the ordered category list.
@@ -14,7 +14,7 @@ export const PILLARS: Pillar[] = [
   {
     id: "planning",
     label: "Planning",
-    description: "Shape a rough idea or unfamiliar project into an agreed plan before code gets written.",
+    description: "Shape an idea or project into an agreed plan, and coordinate its execution.",
     colorVar: "var(--cat-planning)",
   },
   {
@@ -26,32 +26,38 @@ export const PILLARS: Pillar[] = [
   {
     id: "review",
     label: "Review",
-    description: "Check completed work against the plan before moving on.",
+    description: "Check work, code and interfaces against the plan and known failure patterns.",
     colorVar: "var(--info)",
   },
   {
     id: "debugging",
     label: "Debugging",
-    description: "Find root causes methodically instead of guessing.",
+    description: "Find root causes methodically, including failing CI.",
     colorVar: "var(--cat-debugging)",
   },
   {
     id: "verification",
     label: "Verification",
-    description: "Confirm work with evidence before calling it done.",
+    description: "Confirm work, and deploys, with evidence before calling it done.",
     colorVar: "var(--cat-verification)",
   },
   {
     id: "maintenance",
     label: "Maintenance",
-    description: "Keep the catalog itself healthy over time.",
+    description: "Keep the catalog healthy and turn finished runs into lessons.",
     colorVar: "var(--cat-maintenance)",
+  },
+  {
+    id: "research",
+    label: "Research",
+    description: "Gather sources, note them with provenance, and synthesize reviewed notes.",
+    colorVar: "var(--cat-research)",
   },
 ];
 
 // Hand-authored personal skills and whatever a connected source's own
-// directory structure produces aren't required to fit the six pillars above
-// — they're intentionally free-form. This is where they get bucketed for
+// directory structure produces aren't required to fit the pillars above;
+// they're intentionally free-form. This is where they get bucketed for
 // display instead of blending in unlabeled.
 export const OTHER_PILLAR_ID = "other";
 
