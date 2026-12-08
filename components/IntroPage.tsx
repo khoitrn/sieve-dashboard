@@ -30,6 +30,7 @@ const VS: [string, string, React.ReactNode][] = [
   ["Starts from", "Your first prompt", "An interview that ends in a signed plan"],
   ["Calls it done", "The agent, when it thinks so", "You, at two gates, written to a ledger"],
   ["Proof", "“Should work now”", "Tests, screenshots and output, checked by a second agent"],
+  ["Your corrections", "A note in the prompt, forgotten next session", "A lint rule, type or test that fails the next time"],
   ["Next week", "Context is gone", <>Every run is a file in <code>~/.sieve</code>; resume any time</>],
 ];
 const WONT = [
@@ -132,7 +133,10 @@ export function IntroPage() {
             </svg>
             <span className="tag">Inception layer</span>
             <h3>Talk it through, then freeze the plan.</h3>
-            <p>An interviewer grills the idea and writes SPEC and PLAN. Nothing runs until you approve.</p>
+            <p>
+              An interviewer grills the idea and writes SPEC and PLAN. Every promise in the plan gets a check in code, not a rule in prose.
+              Nothing runs until you approve.
+            </p>
           </div>
           <div className="layer">
             <svg viewBox="0 0 300 130" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
