@@ -13,7 +13,6 @@ import {
   getSkillIndex,
   getSystemManifest,
   modelLabel,
-  splitSections,
   type SystemManifest,
 } from "@/lib/sieve-system";
 import type { SieveIndex } from "@/lib/types";
@@ -43,24 +42,20 @@ function DocToggle({ path }: { path: string }) {
 export function SystemView() {
   const [manifest, setManifest] = useState<SystemManifest | null | "loading">("loading");
   const [index, setIndex] = useState<SieveIndex | null>(null);
-  const [readme, setReadme] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getSystemManifest(), getSkillIndex(), getSieveDoc("README.md")]).then(([m, idx, r]) => {
+    Promise.all([getSystemManifest(), getSkillIndex()]).then(([m, idx]) => {
       if (cancelled) return;
       setManifest(m);
       setIndex(idx);
-      setReadme(r);
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const herdr = useMemo(() => (readme ? splitSections(readme).sections.find((s) => s.slug === "working-in-herdr") : undefined), [readme]);
-  const intro = useMemo(() => (readme ? splitSections(readme).intro.replace(/^#\s+.*$/m, "") : ""), [readme]);
   const usedBy = useMemo(() => {
     const map = new Map<string, string[]>();
     if (manifest && manifest !== "loading") for (const r of manifest.roles) for (const s of r.skills) map.set(s, [...(map.get(s) ?? []), r.name]);
@@ -85,15 +80,11 @@ export function SystemView() {
           <>
             <section className="panel">
               <h2 className="panel-eyebrow">The multi-agent system <span className="count">&middot; sieve v{manifest.version}</span></h2>
-              {intro && <Markdown source={intro} />}
+              <p className="skill-detail-empty">
+                A small team for any coding agent: the fewest roles that can finish the job, and a check before anything is done. These are
+                the roles, skills and profiles of supervised runs.
+              </p>
             </section>
-
-            {herdr && (
-              <section className="panel">
-                <h2 className="panel-eyebrow">Working in herdr</h2>
-                <Markdown source={herdr.body} />
-              </section>
-            )}
 
             <section className="panel">
               <h2 className="panel-eyebrow">Roles <span className="count">&middot; {manifest.roles.length}</span></h2>

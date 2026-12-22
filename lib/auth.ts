@@ -90,7 +90,7 @@ export function startLogin(provider: AuthProvider, returnTo: string) {
 export function completeLogin(hash: string): { returnTo: string; ok: boolean } {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   const expectedState = sessionStorage.getItem(STATE_KEY);
-  const returnTo = sessionStorage.getItem(RETURN_KEY) || "/";
+  const returnTo = sessionStorage.getItem(RETURN_KEY) || "/app";
   sessionStorage.removeItem(STATE_KEY);
   sessionStorage.removeItem(RETURN_KEY);
 

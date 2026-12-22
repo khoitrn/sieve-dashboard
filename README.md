@@ -13,9 +13,13 @@ A website for looking at [Sieve](https://github.com/khoitrn/sieve) skills withou
 Separate repo from `sievekit` on purpose: this is a hosted viewer and
 authoring surface, not a feature of the npm package.
 
-## The navigation bar at the top of every page
+## Two parts: the intro page and the app
 
-However you land on the site, the same bar sits across the top of the screen the whole time — six labeled links on the right side (**Dashboard**, **System**, **Library**, **Docs**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
+`/` is a public introduction to Sieve: how a run works, the eight roles and the skill library, read live from the Sieve repo. The app itself lives under `/app` (`/app/library`, `/app/sources` and so on); old links like `/library` redirect there. On the maintainer's own deployment, `/app` sits behind Cloudflare Access so only the owner can open it; on your copy, put your own Access policy in front of `/app*` if you want the same.
+
+## The navigation bar at the top of every app page
+
+Inside `/app`, the same bar sits across the top of the screen the whole time — six labeled links on the right side (**Dashboard**, **System**, **Library**, **Docs**, **Sources**, **Custom**), and a **Sign in** button next to them. That bar is how you get from any one view to any other; you never need to know a URL or use the browser's back button.
 
 | Tab (top of screen) | Sign in required? | What it does |
 | --- | --- | --- |
@@ -98,7 +102,7 @@ then register a second, production-only OAuth App per provider pointed at your r
 
 ## Related projects
 
-- **[sieve](https://github.com/khoitrn/sieve)** — the npm package (`npx sievekit init`). Start here.
+- **[sieve](https://github.com/khoitrn/sieve)** — the npm package (`npx github:khoitrn/sieve init`). Start here.
 - **[sieve-registry](https://github.com/khoitrn/sieve-registry)** — the Worker + D1 API this app is a UI on top of, and what step 1 above deploys your own copy of.
 - **sieve-dashboard** (this repo) — the app itself. See [Setup](#setup-run-your-own-copy) above to run your own copy.
 

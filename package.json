@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "pages:dev": "wrangler pages dev ./out --port 3002"
+    "pages:dev": "wrangler pages dev ./out --port 3002",
+    "test": "node --test lib/*.test.ts"
   },
   "dependencies": {
     "next": "16.2.12",

@@ -1,16 +1,17 @@
-import { Suspense } from "react";
-import { Dashboard } from "@/components/Dashboard";
+import type { Metadata } from "next";
+import { IntroPage } from "@/components/IntroPage";
+
+export const metadata: Metadata = {
+  title: "Sieve: your AI says done, Sieve asks who checked",
+  description: "A small team for any coding agent: the fewest roles that can finish the job, a job board, and a check before anything is done.",
+  openGraph: {
+    title: "Sieve: your AI says done, Sieve asks who checked",
+    description: "A small team for any coding agent. Plain files, one script, no dependencies.",
+    url: "https://sieve.khoitrn.com",
+    type: "website",
+  },
+};
 
 export default function Home() {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-4xl px-6 py-10 text-sm" style={{ color: "var(--ink-muted)" }}>
-          Loading&hellip;
-        </div>
-      }
-    >
-      <Dashboard />
-    </Suspense>
-  );
+  return <IntroPage />;
 }

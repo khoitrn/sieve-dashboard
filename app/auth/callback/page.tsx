@@ -14,10 +14,10 @@ interface CallbackResult {
  * itself only touches sessionStorage/localStorage, no network.
  */
 function resolveCallback(): CallbackResult {
-  if (typeof window === "undefined") return { error: null, returnTo: "/" };
+  if (typeof window === "undefined") return { error: null, returnTo: "/app" };
   const hash = window.location.hash;
   if (hash.includes("error=")) {
-    return { error: new URLSearchParams(hash.replace(/^#/, "")).get("error"), returnTo: "/" };
+    return { error: new URLSearchParams(hash.replace(/^#/, "")).get("error"), returnTo: "/app" };
   }
   const { returnTo, ok } = completeLogin(hash);
   return { error: ok ? null : "state_mismatch", returnTo };

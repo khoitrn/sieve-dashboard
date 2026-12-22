@@ -5,11 +5,15 @@ import "./dashboard.css";
 import "./system.css";
 import { AppHeader } from "@/components/AppHeader";
 import { Markdown } from "@/lib/markdown";
-import { SIEVE_OWNER, SIEVE_REPO, getSieveDoc, splitSections, slugify, type MdSection } from "@/lib/sieve-system";
+import { SIEVE_OWNER, SIEVE_REPO, getSieveDoc, slugify, type MdSection } from "@/lib/sieve-system";
 
-const EXTRA: { title: string; path: string }[] = [
-  { title: "Roadmap", path: "NEXT.md" },
+const PAGES: { title: string; path: string }[] = [
+  { title: "Use the team", path: "docs/guides/team.md" },
+  { title: "Supervised runs", path: "docs/guides/supervised-runs.md" },
+  { title: "Skill library", path: "docs/guides/skills.md" },
+  { title: "What works", path: "docs/reference/status.md" },
   { title: "Security model", path: "docs/design/runs-security.md" },
+  { title: "Roadmap", path: "docs/roadmap.md" },
 ];
 
 export function DocsView() {
@@ -17,14 +21,12 @@ export function DocsView() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getSieveDoc("README.md"), ...EXTRA.map((e) => getSieveDoc(e.path))]).then(([readme, ...extras]) => {
+    Promise.all(PAGES.map((p) => getSieveDoc(p.path))).then((docs) => {
       if (cancelled) return;
-      if (!readme) return setSections(null);
-      const main = splitSections(readme).sections.filter((s) => s.slug !== "contents").map((s) => ({ ...s, base: "README.md" }));
-      const more = EXTRA.flatMap((e, i) =>
-        extras[i] ? [{ title: e.title, slug: slugify(e.title), body: extras[i]!.replace(/^#\s+.*\n/, ""), base: e.path }] : []
+      const found = PAGES.flatMap((p, i) =>
+        docs[i] ? [{ title: p.title, slug: slugify(p.title), body: docs[i]!.replace(/^#\s+.*\n/, "").replace(/^\[All docs\].*$/m, ""), base: p.path }] : []
       );
-      setSections([...main, ...more]);
+      setSections(found.length ? found : null);
     });
     return () => {
       cancelled = true;
@@ -37,7 +39,7 @@ export function DocsView() {
       {sections === "loading" ? (
         <p className="skill-detail-empty">Loading the docs from GitHub&hellip;</p>
       ) : sections === null ? (
-        <p className="skill-detail-empty">Couldn&rsquo;t read README.md from {SIEVE_OWNER}/{SIEVE_REPO}.</p>
+        <p className="skill-detail-empty">Couldn&rsquo;t read the docs from {SIEVE_OWNER}/{SIEVE_REPO}.</p>
       ) : (
         <div className="docs-grid">
           <nav className="docs-toc" aria-label="Docs sections">
