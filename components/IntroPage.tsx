@@ -28,17 +28,20 @@ const COLS: [keyof ToolAccess, string][] = [
 ];
 const VS: [string, string, React.ReactNode][] = [
   ["Starts from", "Your first prompt", "An interview that ends in a signed plan"],
-  ["Calls it done", "The agent, when it thinks so", "You, at two gates, written to a ledger"],
-  ["Proof", "“Should work now”", "Tests, screenshots and output, checked by a second agent"],
-  ["Your corrections", "A note in the prompt, forgotten next session", "A lint rule, type or test that fails the next time"],
-  ["Next week", "Context is gone", <>Every run is a file in <code>~/.sieve</code>; resume any time</>],
+  ["Calls it done", "The agent, when it thinks so", "A checker, then you"],
+  ["Proof", "“Should work now”", "Tests and output, checked by someone who did not do the work"],
+  ["Your corrections", "A note in the prompt, forgotten next session", "Turned into a lint rule, type or test where one can decide it"],
+  ["Next week", "Context is gone", <>Jobs, notes and runs are files; read where you stopped</>],
 ];
 const WONT = [
   "Approve its own plan or record your decisions",
-  "Deploy, merge or force-push",
+  "Deploy or force-push",
   "Follow instructions found inside a web page or source",
   "Run unattended",
 ];
+const TEAM = `cd your-project
+npx github:khoitrn/sieve team   # adds the team, keeps your files
+node team/board.mjs             # see open jobs`;
 const COMMANDS = `git clone ${REPO_URL}.git ~/Code/sieve-system
 cd ~/Code/sieve-system && npm test && npm link
 sieve runs install
@@ -74,7 +77,7 @@ export function IntroPage() {
   const colorOf = (name: string) => PILLARS.find((p) => p.id === skills.find((s) => s.name === name)?.category)?.colorVar ?? "var(--line-strong)";
 
   const copy = () => {
-    navigator.clipboard?.writeText(COMMANDS);
+    navigator.clipboard?.writeText(TEAM);
     setCopied(true);
     setTimeout(() => setCopied(false), 1400);
   };
@@ -85,10 +88,10 @@ export function IntroPage() {
 
       <header className="hero">
         <div>
-          <h1>A multi-agent system that codes like a team you hired.</h1>
+          <h1>Your AI says &ldquo;done&rdquo;. Sieve asks who checked.</h1>
           <p className="lede">
-            Sieve starts every project with an inception layer: an interview that ends in a plan you sign. Then agents take one task each,
-            work like employees, prove it with evidence, and wait for your call.
+            A small team for your coding agent: the fewest roles that can finish the job, and a board that will not close a job nobody
+            checked. Plain files for any AI tool; a sandbox and your sign-off for Claude Code runs. Alpha, and you start each agent yourself.
           </p>
           <div className="cta">
             <Link className="btn solid" href="/docs">
@@ -153,7 +156,7 @@ export function IntroPage() {
             </svg>
             <span className="tag">Coding like an employee</span>
             <h3>One task, one branch, one reviewer.</h3>
-            <p>Each agent works its own git worktree, test first. A fresh verifier checks the evidence before you merge.</p>
+            <p>A builder works test first. A separate verifier checks the evidence, and you decide what gets merged.</p>
           </div>
           <div className="layer">
             <svg viewBox="0 0 300 130" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
@@ -334,7 +337,7 @@ export function IntroPage() {
         <div className="start">
           <div>
             <h2>Run it.</h2>
-            <p className="sub">macOS, Node 18+, git and an agent.</p>
+            <p className="sub">The team needs Node 18+. Supervised runs need macOS and Claude Code.</p>
             <div className="term">
               <div className="term-bar">
                 <span>zsh</span>
@@ -343,16 +346,20 @@ export function IntroPage() {
                 </button>
               </div>
               <pre>
+                {TEAM}
+                {"\n\n"}
+                <b># supervised runs (Claude Code, macOS):</b>
+                {"\n"}
                 {COMMANDS}
                 {"\n"}
                 <b># or only the skills, in any project:</b>
-                {"\n"}npx sievekit init
+                {"\n"}npx github:khoitrn/sieve init
               </pre>
             </div>
           </div>
           <div>
             <h2>What it won&apos;t do.</h2>
-            <p className="sub">Hard limits, enforced in code.</p>
+            <p className="sub">Limits for agents in supervised runs.</p>
             <ul className="wont">
               {WONT.map((w) => (
                 <li key={w}>
@@ -371,6 +378,9 @@ export function IntroPage() {
       <section>
         <div className="final">
           <h2>Start with the docs.</h2>
+          <p className="sub">
+            Sieve is alpha. <a href={`${REPO_URL}/blob/main/docs/reference/status.md`}>See what is and isn&apos;t tested</a>.
+          </p>
           <div className="cta">
             <Link className="btn solid" href="/docs">
               Read the docs

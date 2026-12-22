@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { IntroPage } from "@/components/IntroPage";
 
 export const metadata: Metadata = {
-  title: "Sieve: a multi-agent system that codes like a team you hired",
-  description:
-    "A multi-agent system and toolkit. An inception layer turns your idea into a signed plan; agents work like employees and prove it with evidence. Bring your own agent.",
+  title: "Sieve: your AI says done, Sieve asks who checked",
+  description: "A small team for any coding agent: the fewest roles that can finish the job, a job board, and a check before anything is done.",
+  openGraph: {
+    title: "Sieve: your AI says done, Sieve asks who checked",
+    description: "A small team for any coding agent. Plain files, one script, no dependencies.",
+    url: "https://sieve.khoitrn.com",
+    type: "website",
+  },
 };
 
 export default function Home() {

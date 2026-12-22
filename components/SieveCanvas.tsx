@@ -179,7 +179,7 @@ export function SieveCanvas() {
         ["Ideas", "loose", 14],
         ["Inception", "plan you sign", Y.L1],
         ["You approve", "", Y.A],
-        ["Agents work", "own worktree", (Y.A + Y.L2) / 2 + 10],
+        ["Agents work", "one task each", (Y.A + Y.L2) / 2 + 10],
         ["Verify", "evidence", Y.L2],
         ["You decide", "", Y.B],
         ["Shipped", "", Y.P - 6],

@@ -8,17 +8,18 @@ import { REPO_URL, SiteFooter, SiteNav } from "./SiteChrome";
 const blob = (path: string) => `${REPO_URL}/blob/main/${path}`;
 
 const CONCEPTS = [
-  { color: "var(--cat-planning)", title: "Inception layer", text: "How an interview becomes a frozen SPEC and PLAN.", href: blob("docs/design/inception-layer.md") },
-  { color: "var(--accent)", title: "Runs and gates", text: "The two points where a run waits for you.", href: blob("docs/design/runs.md") },
-  { color: "var(--cat-testing)", title: "Agents and the guard", text: "Who does what, and the tool limits on each.", href: blob("docs/design/runs-security.md") },
-  { color: "var(--info)", title: "The ledger", text: "Every approval and decision, in a chain you can verify.", href: `${REPO_URL}#run-commands` },
+  { color: "var(--cat-planning)", title: "Use the team", text: "The roles, the job board and handoffs, in any AI tool.", href: blob("docs/guides/team.md") },
+  { color: "var(--accent)", title: "Supervised runs", text: "Sandbox, guard and your sign-off in Claude Code.", href: blob("docs/guides/supervised-runs.md") },
+  { color: "var(--cat-testing)", title: "Threat model", text: "What the guard defends against, and what is still open.", href: blob("docs/design/runs-security.md") },
+  { color: "var(--info)", title: "What works", text: "What is tested before you rely on it.", href: blob("docs/reference/status.md") },
   { color: "var(--cat-verification)", title: "Skills and the standard", text: "The format every skill follows, and how to validate it.", href: blob("CONTRIBUTING.md") },
-  { color: "var(--cat-research)", title: "Bring your own agent", text: "Use the protocol and skills in Codex, Devin, Cursor and more.", href: `${REPO_URL}#using-the-skill-library-on-its-own` },
+  { color: "var(--cat-research)", title: "Bring your own agent", text: "Use the protocol and skills in Codex, Devin, Cursor and more.", href: blob("docs/guides/skills.md") },
 ];
 
 type Cmd = { cmd: string; you: boolean; text: string };
 const COMMANDS: Record<"runs" | "skills", Cmd[]> = {
   runs: [
+    { cmd: "sieve team", you: true, text: "Add the team, job board and handoff note to a project." },
     { cmd: "sieve drill [profile]", you: true, text: "Start the inception interview; writes SPEC, PLAN and tasks." },
     { cmd: "sieve approve <run-id>", you: true, text: "Approve the frozen plan. Nothing runs before it." },
     { cmd: "sieve agent <role>", you: true, text: "Open a worker pane with the runs layer attached." },
@@ -38,10 +39,10 @@ const COMMANDS: Record<"runs" | "skills", Cmd[]> = {
 };
 
 const TOC: [string, [string, string][]][] = [
-  ["Start", [["Overview", "#top"], ["Install", `${REPO_URL}#quick-start`], ["Your first run", `${REPO_URL}#working-in-herdr`]]],
+  ["Start", [["Overview", "#top"], ["Set up the team", blob("docs/guides/team.md")], ["Your first run", blob("docs/guides/supervised-runs.md")]]],
   ["Concepts", CONCEPTS.slice(0, 4).map((c) => [c.title, c.href])],
-  ["Toolkit", [["Skills and the standard", CONCEPTS[4].href], ["Write a skill", `${REPO_URL}#creating-a-skill`], ["Bring your own agent", CONCEPTS[5].href], ["Commands", "#commands"]]],
-  ["More", [["Security model", blob("docs/design/runs-security.md")], ["Contributing", blob("CONTRIBUTING.md")]]],
+  ["Toolkit", [["Skill library", blob("docs/guides/skills.md")], ["Write a skill", blob("CONTRIBUTING.md")], ["Commands", "#commands"]]],
+  ["More", [["Roadmap", blob("docs/roadmap.md")], ["Report a security issue", blob(".github/SECURITY.md")]]],
 ];
 
 export function DocsHome() {

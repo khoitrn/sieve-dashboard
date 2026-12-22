@@ -102,7 +102,7 @@ then register a second, production-only OAuth App per provider pointed at your r
 
 ## Related projects
 
-- **[sieve](https://github.com/khoitrn/sieve)** — the npm package (`npx sievekit init`). Start here.
+- **[sieve](https://github.com/khoitrn/sieve)** — the npm package (`npx github:khoitrn/sieve init`). Start here.
 - **[sieve-registry](https://github.com/khoitrn/sieve-registry)** — the Worker + D1 API this app is a UI on top of, and what step 1 above deploys your own copy of.
 - **sieve-dashboard** (this repo) — the app itself. See [Setup](#setup-run-your-own-copy) above to run your own copy.
 

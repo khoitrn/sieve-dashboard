@@ -40,7 +40,7 @@ export function SiteFooter() {
     <footer className="site-foot">
       <span>MIT license</span>
       <a href={REPO_URL}>{REPO_URL.replace("https://", "")}</a>
-      <span>npm: sievekit</span>
+      <a href={`${REPO_URL}/blob/main/docs/reference/status.md`}>What works</a>
       <Link href="/docs">Docs</Link>
     </footer>
   );

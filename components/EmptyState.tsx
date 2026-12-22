@@ -16,11 +16,11 @@ export function EmptyState({ owner, repo }: { owner: string; repo: string }) {
         is fabricated when a repo isn&rsquo;t connected.
       </p>
       <div className="cmd-box mono">
-        <span>$ npx sievekit init</span>
+        <span>$ npx github:khoitrn/sieve init</span>
         <button
           type="button"
           onClick={() => {
-            navigator.clipboard?.writeText("npx sievekit init").then(() => {
+            navigator.clipboard?.writeText("npx github:khoitrn/sieve init").then(() => {
               setCopied(true);
               setTimeout(() => setCopied(false), 1400);
             });
